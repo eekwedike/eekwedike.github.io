@@ -140,6 +140,12 @@
     .sp-spoken .sp-h2 { color: #fff; margin: 0; }
     .sp-spoken .sp-link { color: #fff; }
     .sp-spoken .sp-link:hover { color: rgba(255,255,255,.85); }
+    .sp-stages .container { display: block; padding-top: 36px; padding-bottom: 4px; }
+    .sp-stages .sp-eyebrow { margin: 0; }
+    .sp-stages .sp-tape { padding: 14px 0 40px; }
+    .sp-press-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 72px; list-style: none; padding: 16px 16px 64px; margin: 0; }
+    .sp-press-logos li { margin: 0; }
+    .sp .sp-press-logos img { height: calc(var(--h) * 1px); width: auto; max-width: 100%; display: block; }
     .sp-tape { position: relative; padding: 16px 0 64px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .sp-tape-track { display: flex; width: max-content; animation: sp-tape 60s linear infinite; }
     .sp-tape:hover .sp-tape-track { animation-play-state: paused; }
@@ -212,7 +218,56 @@
       </div>
     </section>
 
-    <!-- 2. Showreel + intro -->
+    <!-- 2. Stages (same strip as the homepage) -->
+    <section class="sp-spoken sp-stages" aria-label="Where Emmanuel has spoken">
+      <div class="container">
+        <p class="sp-eyebrow">Spoken at</p>
+      </div>
+      <div class="sp-tape">
+        <div class="sp-tape-track">
+          <ul>
+            <li><img src="images/organizations/strip/google.png" alt="Google" style="--h:40"></li>
+            <li><img src="images/organizations/strip/afrotech.png" alt="AfroTech" style="--h:50"></li>
+            <li><img src="images/organizations/strip/wayfair.png" alt="Wayfair" style="--h:39"></li>
+            <li><img src="images/organizations/strip/built.png" alt="BUILT" style="--h:38"></li>
+            <li><img src="images/organizations/strip/ai4.png" alt="Ai4" style="--h:40"></li>
+            <li><img src="images/organizations/strip/icml.png" alt="ICML" style="--h:45"></li>
+            <li><img src="images/organizations/strip/princeton.png" alt="Princeton University" style="--h:45"></li>
+            <li><img src="images/organizations/strip/insight.png" alt="Insight" style="--h:54"></li>
+            <li><img src="images/organizations/strip/africa-startup-festival.png" alt="Africa Startup Festival" style="--h:54"></li>
+            <li><img src="images/organizations/strip/informs.png" alt="INFORMS" style="--h:39"></li>
+            <li><img src="images/organizations/strip/ccny.png" alt="The City College of New York" style="--h:47"></li>
+            <li><img src="images/organizations/strip/brooklyn-college.png" alt="Brooklyn College" style="--h:52"></li>
+            <li><img src="images/organizations/strip/widener.png" alt="Widener University" style="--h:48"></li>
+            <li><img src="images/organizations/strip/essex-county-college.png" alt="Essex County College" style="--h:41"></li>
+            <li><img src="images/organizations/strip/miles-college.png" alt="Miles College" style="--h:54"></li>
+            <li><img src="images/organizations/strip/dimacs.png" alt="DIMACS" style="--h:39"></li>
+            <li><img src="images/organizations/strip/caarms.png" alt="CAARMS" style="--h:44"></li>
+          </ul>
+          <ul aria-hidden="true">
+            <li><img src="images/organizations/strip/google.png" alt="" style="--h:40"></li>
+            <li><img src="images/organizations/strip/afrotech.png" alt="" style="--h:50"></li>
+            <li><img src="images/organizations/strip/wayfair.png" alt="" style="--h:39"></li>
+            <li><img src="images/organizations/strip/built.png" alt="" style="--h:38"></li>
+            <li><img src="images/organizations/strip/ai4.png" alt="" style="--h:40"></li>
+            <li><img src="images/organizations/strip/icml.png" alt="" style="--h:45"></li>
+            <li><img src="images/organizations/strip/princeton.png" alt="" style="--h:45"></li>
+            <li><img src="images/organizations/strip/insight.png" alt="" style="--h:54"></li>
+            <li><img src="images/organizations/strip/africa-startup-festival.png" alt="" style="--h:54"></li>
+            <li><img src="images/organizations/strip/informs.png" alt="" style="--h:39"></li>
+            <li><img src="images/organizations/strip/ccny.png" alt="" style="--h:47"></li>
+            <li><img src="images/organizations/strip/brooklyn-college.png" alt="" style="--h:52"></li>
+            <li><img src="images/organizations/strip/widener.png" alt="" style="--h:48"></li>
+            <li><img src="images/organizations/strip/essex-county-college.png" alt="" style="--h:41"></li>
+            <li><img src="images/organizations/strip/miles-college.png" alt="" style="--h:54"></li>
+            <li><img src="images/organizations/strip/dimacs.png" alt="" style="--h:39"></li>
+            <li><img src="images/organizations/strip/caarms.png" alt="" style="--h:44"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Showreel + intro -->
     <section class="sp-intro" id="showreel">
       <div class="container">
         <button class="sp-video" type="button" data-id="8uQQDno0Djs" aria-label="Play Emmanuel's speaker showreel">
@@ -233,7 +288,7 @@
       </div>
     </section>
 
-    <!-- 3. Signature keynotes -->
+    <!-- 4. Signature keynotes -->
     <section class="sp-talks" id="talks">
       <div class="container">
         <div class="sp-section-head">
@@ -317,7 +372,7 @@
       </div>
     </section>
 
-    <!-- 4. Personal story -->
+    <!-- 5. Personal story -->
     <section class="sp-story" id="story">
       <div class="container">
         <div>
@@ -345,61 +400,19 @@
       </div>
     </section>
 
-    <!-- 5. Where Emmanuel has spoken -->
-    <section class="sp-spoken" aria-labelledby="spSpoken">
+    <!-- 6. Press -->
+    <section class="sp-spoken sp-press" aria-labelledby="spSpoken">
       <div class="container">
         <div>
-          <p class="sp-eyebrow">Stages &amp; press</p>
-          <h2 class="sp-h2" id="spSpoken">Where Emmanuel has spoken and been featured.</h2>
+          <p class="sp-eyebrow">Press</p>
+          <h2 class="sp-h2" id="spSpoken">Where Emmanuel has been featured.</h2>
         </div>
         <a class="sp-link" href="moments">See photos in Moments <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"/></svg></a>
       </div>
-      <div class="sp-tape">
-        <div class="sp-tape-track">
-          <ul>
-            <li><img src="images/organizations/strip/google.png" alt="Google" style="--h:40"></li>
-            <li><img src="images/organizations/strip/afrotech.png" alt="AfroTech" style="--h:50"></li>
-            <li><img src="images/organizations/strip/wayfair.png" alt="Wayfair" style="--h:39"></li>
-            <li><img src="images/organizations/strip/built.png" alt="BUILT" style="--h:38"></li>
-            <li><img src="images/organizations/strip/ai4.png" alt="Ai4" style="--h:40"></li>
-            <li><img src="images/organizations/strip/icml.png" alt="ICML" style="--h:45"></li>
-            <li><img src="images/organizations/strip/princeton.png" alt="Princeton University" style="--h:45"></li>
-            <li><img src="images/organizations/strip/daily-princetonian.png" alt="The Daily Princetonian" style="--h:33"></li>
-            <li><img src="images/organizations/strip/insight.png" alt="Insight" style="--h:54"></li>
-            <li><img src="images/organizations/strip/africa-startup-festival.png" alt="Africa Startup Festival" style="--h:54"></li>
-            <li><img src="images/organizations/strip/informs.png" alt="INFORMS" style="--h:39"></li>
-            <li><img src="images/organizations/strip/informationweek.png" alt="InformationWeek" style="--h:27"></li>
-            <li><img src="images/organizations/strip/ccny.png" alt="The City College of New York" style="--h:47"></li>
-            <li><img src="images/organizations/strip/brooklyn-college.png" alt="Brooklyn College" style="--h:52"></li>
-            <li><img src="images/organizations/strip/widener.png" alt="Widener University" style="--h:48"></li>
-            <li><img src="images/organizations/strip/essex-county-college.png" alt="Essex County College" style="--h:41"></li>
-            <li><img src="images/organizations/strip/miles-college.png" alt="Miles College" style="--h:54"></li>
-            <li><img src="images/organizations/strip/dimacs.png" alt="DIMACS" style="--h:39"></li>
-            <li><img src="images/organizations/strip/caarms.png" alt="CAARMS" style="--h:44"></li>
-          </ul>
-          <ul aria-hidden="true">
-            <li><img src="images/organizations/strip/google.png" alt="" style="--h:40"></li>
-            <li><img src="images/organizations/strip/afrotech.png" alt="" style="--h:50"></li>
-            <li><img src="images/organizations/strip/wayfair.png" alt="" style="--h:39"></li>
-            <li><img src="images/organizations/strip/built.png" alt="" style="--h:38"></li>
-            <li><img src="images/organizations/strip/ai4.png" alt="" style="--h:40"></li>
-            <li><img src="images/organizations/strip/icml.png" alt="" style="--h:45"></li>
-            <li><img src="images/organizations/strip/princeton.png" alt="" style="--h:45"></li>
-            <li><img src="images/organizations/strip/daily-princetonian.png" alt="" style="--h:33"></li>
-            <li><img src="images/organizations/strip/insight.png" alt="" style="--h:54"></li>
-            <li><img src="images/organizations/strip/africa-startup-festival.png" alt="" style="--h:54"></li>
-            <li><img src="images/organizations/strip/informs.png" alt="" style="--h:39"></li>
-            <li><img src="images/organizations/strip/informationweek.png" alt="" style="--h:27"></li>
-            <li><img src="images/organizations/strip/ccny.png" alt="" style="--h:47"></li>
-            <li><img src="images/organizations/strip/brooklyn-college.png" alt="" style="--h:52"></li>
-            <li><img src="images/organizations/strip/widener.png" alt="" style="--h:48"></li>
-            <li><img src="images/organizations/strip/essex-county-college.png" alt="" style="--h:41"></li>
-            <li><img src="images/organizations/strip/miles-college.png" alt="" style="--h:54"></li>
-            <li><img src="images/organizations/strip/dimacs.png" alt="" style="--h:39"></li>
-            <li><img src="images/organizations/strip/caarms.png" alt="" style="--h:44"></li>
-          </ul>
-        </div>
-      </div>
+      <ul class="sp-press-logos">
+        <li><img src="images/organizations/strip/daily-princetonian.png" alt="The Daily Princetonian" style="--h:33"></li>
+        <li><img src="images/organizations/strip/informationweek.png" alt="InformationWeek" style="--h:27"></li>
+      </ul>
     </section>
   </main>
 
