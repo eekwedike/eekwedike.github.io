@@ -73,6 +73,13 @@
     .hm-hero-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: calc(100vh - 80px); object-fit: cover; background: var(--stage); }
     .hm-hero-toggle { position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(5,7,12,.55); color: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: background .2s; }
     .hm-hero-toggle:hover { background: rgba(5,7,12,.8); }
+    .hm-hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(0deg, rgba(5,7,12,.75) 0%, rgba(5,7,12,0) 100%); pointer-events: none; }
+    .hm-hero-titles { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; }
+    .hm-hero-titles .container { padding-bottom: 32px; }
+    .hm .hm-typed { margin: 0; min-height: 1.2em; font-size: clamp(18px, 2.6vw, 34px); font-weight: 700; line-height: 1.2; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; color: #7fb8ea; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+    .hm-typed-text::after { content: ''; display: inline-block; width: 3px; height: .9em; margin-left: 5px; vertical-align: -.08em; background: #fff; animation: hmCaret 1s steps(1) infinite; }
+    @keyframes hmCaret { 50% { opacity: 0; } }
+    .hm-hero-toggle { z-index: 2; }
     .hm-hero-toggle svg { width: 16px; height: 16px; }
     .hm-hero-toggle .hm-icon-play { display: none; margin-left: 2px; }
     .hm-hero-toggle.is-paused .hm-icon-play { display: block; }
@@ -96,21 +103,6 @@
       .sp-tape ul[aria-hidden] { display: none; }
     }
 
-    /* 3. The idea */
-    .hm-idea .container { padding-top: 88px; padding-bottom: 88px; }
-    .hm-idea-top { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
-    .hm-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
-    .hm-video img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .2s; }
-    .hm-video:hover img { opacity: 1; }
-    .hm-video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
-    .hm-video-play svg { width: 26px; height: 26px; color: var(--blue); margin-left: 4px; }
-    .hm-video-label { position: absolute; left: 16px; bottom: 14px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .hm-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .hm-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--hair); }
-    .hm-who svg { width: 26px; height: 26px; color: var(--blue); margin-bottom: 14px; }
-    .hm-who h3 { font-size: 19px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
-    .hm-who p { font-size: 15px; line-height: 1.6; margin: 0; }
-
     /* 4. Talks */
     .hm-talks { background: var(--cream); }
     .hm-talks .container { padding-top: 88px; padding-bottom: 88px; }
@@ -131,7 +123,27 @@
     .hm-personal svg.hm-mark { width: 34px; height: 34px; color: #7fb8ea; }
     .hm-personal .hm-link { color: #fff; white-space: nowrap; }
 
-    /* 5. By the numbers: navy band, proof right after the talks */
+    /* 5. Who the talks are for: one card per audience, with the talks that fit it */
+    .hm-audience .container { padding-top: 80px; padding-bottom: 80px; }
+    .hm-audience-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .hm .hm-audience-head > *, .hm .hm-audience-cta p { text-align: center; }
+    .hm-audience-head .hm-lead { margin: 0 auto; }
+    .hm-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .hm-who-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--hair); border-top: 4px solid var(--blue); border-radius: 8px; padding: 32px 30px 28px; box-shadow: 0 8px 24px rgba(0,30,60,.06); }
+    .hm-who svg { width: 30px; height: 30px; color: var(--blue); margin-bottom: 18px; }
+    .hm-who h3 { font-size: 22px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+    .hm-who p { font-size: 15px; line-height: 1.6; margin: 0 0 20px; }
+    .hm-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hm-chips li { margin: 0; }
+    .hm-chips a { display: inline-block; padding: 6px 12px 5px; border-radius: 999px; background: #e8eef6; color: var(--blue); font-size: 13px; font-weight: 700; line-height: 1.3; text-decoration: none !important; transition: background .2s; }
+    .hm-chips a:hover { background: #d6e2f0; }
+    .hm-audience-cta { text-align: center; margin-top: 44px; }
+    .hm .hm-audience-cta p { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 16px; }
+    .hm-btn-blue { background: var(--blue); color: #fff !important; }
+    .hm-btn-blue:hover { background: var(--blue-dark); }
+    .hm-audience-cta .hm-btn svg { width: 16px; height: 16px; margin: -3px 0 0; color: currentColor; }
+
+    /* 6. By the numbers: navy band, proof right after the talks */
     .hm-numbers { background: var(--navy); color: #fff; }
     .hm-numbers .container { padding-top: 72px; padding-bottom: 72px; }
     .hm-numbers .hm-eyebrow { color: #7fb8ea; }
@@ -144,28 +156,28 @@
     .hm .hm-stats li:last-child b { color: #7fb8ea; }
     .hm-stats span { display: block; font-family: inherit; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.8); }
 
-    /* 6. Testimonials: what attendees said, right after the numbers */
+    /* 7. Testimonials: what attendees said, right after the numbers */
     .hm-quotes { background: var(--cream); }
     .hm-quotes .container { padding-top: 80px; padding-bottom: 80px; }
-    .hm-quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .hm-quote { display: flex; flex-direction: column; background: #fff; border-radius: 10px; padding: 30px 28px 26px; margin: 0; box-shadow: 0 1px 2px rgba(0,30,60,.04); }
     .hm-quote > svg { width: 28px; height: 28px; color: var(--blue); margin-bottom: 14px; }
     .hm .hm-quote blockquote { margin: 0 0 22px; flex: 1; }
     .hm .hm-quote blockquote p { font-family: inherit; font-size: 18px; line-height: 1.5; color: var(--ink); margin: 0; }
     .hm-quote figcaption { font-family: inherit; border-top: 1px solid var(--hair); padding-top: 16px; font-size: 14px; line-height: 1.45; color: var(--muted); }
     .hm .hm-quote figcaption b { display: block; font-family: inherit; font-weight: 700; color: var(--ink); font-size: 15px; }
-
-    .hm-quote-feature { display: grid; grid-template-columns: auto 1fr; gap: 8px 28px; align-items: start; margin-bottom: 20px; padding: 40px 44px; border-left: 4px solid var(--blue); }
-    .hm-quote-feature > svg { width: 40px; height: 40px; grid-row: span 2; margin: 4px 0 0; }
-    .hm .hm-quote-feature blockquote { margin: 0 0 18px; }
-    .hm .hm-quote-feature blockquote p { font-size: 24px; line-height: 1.45; font-weight: 700; }
-    .hm-quote-feature figcaption { border-top: 0; padding-top: 0; }
     .hm-quote-role { display: block; }
+    .hm-quote-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; outline: 0; }
+    .hm-quote-track::-webkit-scrollbar { display: none; }
+    .hm-quote-track > .hm-quote { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
+    .hm-quote-nav { display: flex; gap: 10px; }
+    .hm-quote-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: #fff; color: var(--blue); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: background .2s, color .2s; }
+    .hm-quote-nav button:hover { background: var(--blue); color: #fff; }
+    .hm-quote-nav svg { width: 16px; height: 16px; }
     .hm .hm-quote figcaption a { color: var(--blue); font-weight: 700; text-decoration: none; }
     .hm .hm-quote figcaption a:hover { text-decoration: underline; }
     .hm-quote-tag { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
 
-    /* 7. Story */
+    /* 3. Story */
     .hm-story .container { padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; }
     .hm .hm-story img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 8px; display: block; }
     .hm-story h2 { font-size: 34px; }
@@ -174,26 +186,25 @@
     .hm .hm-milestones b { display: block; font-family: inherit; font-weight: 700; color: var(--ink); font-size: 17px; }
 
     @media (max-width: 991.98px) {
-      .hm-idea-top, .hm-story .container { grid-template-columns: 1fr; gap: 40px; }
+      .hm-story .container { grid-template-columns: 1fr; gap: 40px; }
+      .hm-who { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
       .hm-talk-grid { grid-template-columns: repeat(2, 1fr); }
       .hm-personal { grid-template-columns: 1fr; gap: 14px; }
       .hm-personal svg.hm-mark { display: none; }
       .hm-story figure { max-width: 460px; }
       .hm-stats { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
-      .hm-quote-grid { grid-template-columns: 1fr; max-width: 640px; }
+      .hm-quote-track > .hm-quote { flex-basis: calc((100% - 20px) / 2); }
       .hm-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
     }
     @media (max-width: 575.98px) {
+      .hm-hero-titles .container { padding-bottom: 14px; padding-right: 64px; }
       .hm-h2, .hm-story h2 { font-size: 26px; }
-      .hm-idea .container, .hm-talks .container, .hm-story .container { padding-top: 56px; padding-bottom: 56px; }
+      .hm-talks .container, .hm-story .container, .hm-audience .container { padding-top: 56px; padding-bottom: 56px; }
       .hm-who, .hm-talk-grid, .hm-milestones { grid-template-columns: 1fr; }
-      .hm-who { margin-top: 40px; padding-top: 32px; }
       .hm-personal { padding: 24px 22px; }
       .hm-numbers .container, .hm-quotes .container { padding-top: 56px; padding-bottom: 56px; }
       .hm .hm-quote blockquote p { font-size: 17px; }
-      .hm-quote-feature { grid-template-columns: 1fr; padding: 28px 24px; }
-      .hm-quote-feature > svg { width: 30px; height: 30px; grid-row: auto; }
-      .hm .hm-quote-feature blockquote p { font-size: 20px; }
+      .hm-quote-track > .hm-quote { flex-basis: 86%; }
       .hm-stats li { padding: 0 0 0 18px; }
       .hm .hm-stats b { font-size: 46px; }
       .hm-stats span { font-size: 14px; }
@@ -212,6 +223,9 @@
       <video class="hm-hero-video" autoplay muted loop playsinline preload="auto" poster="images/home/hero-poster.jpg" aria-label="Emmanuel speaking on the AfroTech main stage">
         <source src="images/home/hero.mp4" type="video/mp4">
       </video>
+      <div class="hm-hero-titles"><div class="container">
+        <p class="hm-typed" data-titles="AI Strategist &amp; Scientist|Global Keynote Speaker|Strategic Advisor"><span class="sr-only">AI Strategist &amp; Scientist. Global Keynote Speaker. Strategic Advisor.</span><span class="hm-typed-text" aria-hidden="true">AI Strategist &amp; Scientist</span></p>
+      </div></div>
       <button class="hm-hero-toggle" type="button" aria-label="Pause video">
         <svg class="hm-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3h2v10H5zM9 3h2v10H9z"/></svg>
         <svg class="hm-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.573 8.693 5.227 12.373Q4.8 12.64 4.4 12.4Q4 12.16 4 11.68V4.32Q4 3.84 4.4 3.6Q4.8 3.36 5.227 3.627L11.573 7.307Q12 7.52 12 8Q12 8.48 11.573 8.693Z"/></svg>
@@ -267,40 +281,21 @@
       </div>
     </section>
 
-    <!-- 3. The idea -->
-    <section class="hm-idea">
+    <!-- 3. Story -->
+    <section class="hm-story">
       <div class="container">
-        <div class="hm-idea-top">
-          <div>
-            <p class="hm-eyebrow">The idea behind every talk</p>
-            <h2 class="hm-h2">AI multiplies what you bring to it.</h2>
-            <p class="hm-lead">The people who thrive with AI are not the ones who know the most tools. They are the ones who bring judgment, creativity and purpose to their work, and let AI multiply it.</p>
-            <p class="hm-lead">Emmanuel builds with AI every day at Google. On stage, he makes it practical and human, so audiences leave knowing what to try next.</p>
-            <a class="hm-link" href="speaker">Meet Emmanuel the speaker <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"/></svg></a>
-          </div>
-          <button class="hm-video" type="button" data-id="8uQQDno0Djs" aria-label="Play Emmanuel's speaker showreel">
-            <img src="https://img.youtube.com/vi/8uQQDno0Djs/hqdefault.jpg" alt="">
-            <span class="hm-video-play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.573 8.693 5.227 12.373Q4.8 12.64 4.4 12.4Q4 12.16 4 11.68V4.32Q4 3.84 4.4 3.6Q4.8 3.36 5.227 3.627L11.573 7.307Q12 7.52 12 8Q12 8.48 11.573 8.693Z"/></svg></span>
-            <span class="hm-video-label">Speaker showreel</span>
-          </button>
-        </div>
-
-        <div class="hm-who">
-          <div>
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.213 2.027Q8 1.973 7.787 2.027L0.267 5.547Q0 5.707 0 6.027Q0 6.347 0.32 6.453L7.84 9.44Q8 9.547 8.16 9.44L14.027 7.147V13.013Q13.6 13.013 13.307 13.307Q13.013 13.6 13.013 13.973V16H16V13.973Q16 13.6 15.707 13.307Q15.413 13.013 14.987 13.013V6.72L15.68 6.453Q16 6.347 16 6.027Q16 5.707 15.733 5.547ZM4.16 9.013Q3.947 8.96 3.76 9.067Q3.573 9.173 3.52 9.333L3.04 11.04Q2.987 11.253 3.067 11.413Q3.147 11.573 3.307 11.68L7.84 13.44Q8 13.547 8.16 13.44L12.693 11.68Q12.853 11.573 12.933 11.413Q13.013 11.253 12.96 11.04L12.48 9.333Q12.427 9.173 12.24 9.067Q12.053 8.96 11.84 9.013L8 10.453Z"/></svg>
-            <h3>Students</h3>
-            <p>See where AI is taking their field and build the skills that will matter most when they graduate.</p>
-          </div>
-          <div>
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.507 1.013Q5.867 1.013 5.44 1.44Q5.013 1.867 5.013 2.507V2.987H1.493Q0.853 2.987 0.427 3.44Q0 3.893 0 4.48V5.867L7.627 7.893Q8 8 8.373 7.893L16 5.867V4.48Q16 3.893 15.573 3.44Q15.147 2.987 14.507 2.987H10.987V2.507Q10.987 1.867 10.56 1.44Q10.133 1.013 9.493 1.013ZM6.507 1.973H9.493Q9.707 1.973 9.867 2.133Q10.027 2.293 10.027 2.507V2.987H6.027V2.507Q6.027 2.293 6.16 2.133Q6.293 1.973 6.507 1.973ZM0 12.48Q0 13.12 0.427 13.573Q0.853 14.027 1.493 14.027H14.507Q15.147 13.973 15.573 13.547Q16 13.12 16 12.48V6.827L8.107 8.96Q8 8.96 7.893 8.96L0 6.827Z"/></svg>
-            <h3>Professionals</h3>
-            <p>Use AI with confidence in their daily work and stay relevant without chasing every new tool.</p>
-          </div>
-          <div>
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.987 13.973Q6.88 13.973 6.72 13.973Q6.453 13.867 6.24 13.653Q6.027 13.44 6.027 13.013Q6.027 12.32 6.4 11.52Q6.933 10.453 7.947 9.813Q9.173 9.013 10.987 9.013Q12.8 9.013 14.08 9.813Q15.04 10.453 15.573 11.52Q16 12.32 16 13.013Q16 13.44 15.787 13.653Q15.573 13.867 15.253 13.973H14.987ZM10.987 8Q12.267 8 13.12 7.12Q13.973 6.24 14 4.987Q14.027 3.733 13.147 2.88Q12.267 2.027 11.013 2Q9.76 1.973 8.88 2.853Q8 3.733 8 4.987Q8 6.24 8.88 7.12Q9.76 8 10.987 8ZM5.227 13.973Q5.013 13.547 5.013 13.013Q5.013 11.947 5.52 10.96Q6.027 9.973 6.933 9.28Q5.973 9.013 5.013 9.013Q3.2 9.013 1.92 9.813Q0.96 10.453 0.427 11.52Q0 12.32 0 13.013Q0 13.44 0.213 13.653Q0.427 13.867 0.747 13.973H1.013ZM4.48 8Q5.547 8 6.267 7.28Q6.987 6.56 6.987 5.52Q6.987 4.48 6.267 3.733Q5.547 2.987 4.507 2.987Q3.467 2.987 2.747 3.733Q2.027 4.48 2.027 5.52Q2.027 6.56 2.747 7.28Q3.467 8 4.48 8Z"/></svg>
-            <h3>Leaders</h3>
-            <p>Find where AI creates real value, guide their teams through the change and decide what to build next.</p>
-          </div>
+        <figure style="margin:0">
+          <img src="images/home/portrait.jpg" alt="Portrait of Dr. Emmanuel Ekwedike" loading="lazy">
+        </figure>
+        <div>
+          <p class="hm-eyebrow">About Emmanuel</p>
+          <h2 class="hm-h2">Left Nigeria at 18. Earned a Ph.D. at Princeton.</h2>
+          <p class="hm-lead">Emmanuel left Nigeria for New York with one goal: the education he had always wanted. Twenty Ph.D. programs said no the first time. He kept going, and scholarships and fellowships carried him to a Ph.D. from Princeton and to Google, where he applies AI today.</p>
+          <ul class="hm-milestones">
+            <li><b>Google</b>Business and marketing data scientist</li>
+            <li><b>Princeton University</b>Ph.D. in Operations Research</li>
+          </ul>
+          <a class="hm-link" href="about">Read Emmanuel’s story <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"/></svg></a>
         </div>
       </div>
     </section>
@@ -345,7 +340,42 @@
       </div>
     </section>
 
-    <!-- 5. By the numbers -->
+    <!-- 5. Who the talks are for -->
+    <section class="hm-audience" aria-labelledby="hmAudience">
+      <div class="container">
+        <div class="hm-audience-head">
+          <p class="hm-eyebrow">Who the talks are for</p>
+          <h2 class="hm-h2" id="hmAudience">Find the talk that fits your room.</h2>
+          <p class="hm-lead">Students, professionals and leaders each need something different from AI. Emmanuel shapes every talk around the people in the room.</p>
+        </div>
+        <div class="hm-who">
+          <div class="hm-who-card">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.213 2.027Q8 1.973 7.787 2.027L0.267 5.547Q0 5.707 0 6.027Q0 6.347 0.32 6.453L7.84 9.44Q8 9.547 8.16 9.44L14.027 7.147V13.013Q13.6 13.013 13.307 13.307Q13.013 13.6 13.013 13.973V16H16V13.973Q16 13.6 15.707 13.307Q15.413 13.013 14.987 13.013V6.72L15.68 6.453Q16 6.347 16 6.027Q16 5.707 15.733 5.547ZM4.16 9.013Q3.947 8.96 3.76 9.067Q3.573 9.173 3.52 9.333L3.04 11.04Q2.987 11.253 3.067 11.413Q3.147 11.573 3.307 11.68L7.84 13.44Q8 13.547 8.16 13.44L12.693 11.68Q12.853 11.573 12.933 11.413Q13.013 11.253 12.96 11.04L12.48 9.333Q12.427 9.173 12.24 9.067Q12.053 8.96 11.84 9.013L8 10.453Z"/></svg>
+            <h3>Students</h3>
+            <p>You are starting a career that AI will shape. Walk out knowing which skills to build now and how to use AI to learn and grow faster.</p>
+            <ul class="hm-chips" aria-label="Talks for students"><li><a href="speaker#human-edge">The Human Edge</a></li><li><a href="speaker#story">Begin Right Here</a></li><li><a href="speaker#future-of-work">AI and the Future of Work</a></li></ul>
+          </div>
+          <div class="hm-who-card">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.507 1.013Q5.867 1.013 5.44 1.44Q5.013 1.867 5.013 2.507V2.987H1.493Q0.853 2.987 0.427 3.44Q0 3.893 0 4.48V5.867L7.627 7.893Q8 8 8.373 7.893L16 5.867V4.48Q16 3.893 15.573 3.44Q15.147 2.987 14.507 2.987H10.987V2.507Q10.987 1.867 10.56 1.44Q10.133 1.013 9.493 1.013ZM6.507 1.973H9.493Q9.707 1.973 9.867 2.133Q10.027 2.293 10.027 2.507V2.987H6.027V2.507Q6.027 2.293 6.16 2.133Q6.293 1.973 6.507 1.973ZM0 12.48Q0 13.12 0.427 13.573Q0.853 14.027 1.493 14.027H14.507Q15.147 13.973 15.573 13.547Q16 13.12 16 12.48V6.827L8.107 8.96Q8 8.96 7.893 8.96L0 6.827Z"/></svg>
+            <h3>Professionals</h3>
+            <p>You already use AI at work. Walk out knowing how to use it with confidence and stay valuable without chasing every new tool.</p>
+            <ul class="hm-chips" aria-label="Talks for professionals"><li><a href="speaker#human-ai">Human + AI</a></li><li><a href="speaker#human-edge">The Human Edge</a></li><li><a href="speaker#future-of-work">AI and the Future of Work</a></li></ul>
+          </div>
+          <div class="hm-who-card">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.987 13.973Q6.88 13.973 6.72 13.973Q6.453 13.867 6.24 13.653Q6.027 13.44 6.027 13.013Q6.027 12.32 6.4 11.52Q6.933 10.453 7.947 9.813Q9.173 9.013 10.987 9.013Q12.8 9.013 14.08 9.813Q15.04 10.453 15.573 11.52Q16 12.32 16 13.013Q16 13.44 15.787 13.653Q15.573 13.867 15.253 13.973H14.987ZM10.987 8Q12.267 8 13.12 7.12Q13.973 6.24 14 4.987Q14.027 3.733 13.147 2.88Q12.267 2.027 11.013 2Q9.76 1.973 8.88 2.853Q8 3.733 8 4.987Q8 6.24 8.88 7.12Q9.76 8 10.987 8ZM5.227 13.973Q5.013 13.547 5.013 13.013Q5.013 11.947 5.52 10.96Q6.027 9.973 6.933 9.28Q5.973 9.013 5.013 9.013Q3.2 9.013 1.92 9.813Q0.96 10.453 0.427 11.52Q0 12.32 0 13.013Q0 13.44 0.213 13.653Q0.427 13.867 0.747 13.973H1.013ZM4.48 8Q5.547 8 6.267 7.28Q6.987 6.56 6.987 5.52Q6.987 4.48 6.267 3.733Q5.547 2.987 4.507 2.987Q3.467 2.987 2.747 3.733Q2.027 4.48 2.027 5.52Q2.027 6.56 2.747 7.28Q3.467 8 4.48 8Z"/></svg>
+            <h3>Leaders</h3>
+            <p>Your teams look to you for direction on AI. Walk out knowing where it creates real value and what to build, revise or stop.</p>
+            <ul class="hm-chips" aria-label="Talks for leaders"><li><a href="speaker#business-sense">Making AI Make Business Sense</a></li><li><a href="speaker#future-of-work">AI and the Future of Work</a></li><li><a href="speaker#human-ai">Human + AI</a></li></ul>
+          </div>
+        </div>
+        <div class="hm-audience-cta">
+          <p>Planning an event for your people?</p>
+          <a class="hm-btn hm-btn-blue" href="book">Book Emmanuel <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. By the numbers -->
     <section class="hm-numbers" aria-labelledby="hmNumbers">
       <div class="container">
         <div class="hm-head" style="margin-bottom:44px">
@@ -364,21 +394,24 @@
       </div>
     </section>
 
-    <!-- 6. Testimonials -->
+    <!-- 7. Testimonials -->
     <section class="hm-quotes" aria-labelledby="hmQuotes">
       <div class="container">
         <div class="hm-head">
           <div>
-            <p class="hm-eyebrow">In their words</p>
-            <h2 class="hm-h2" id="hmQuotes" style="margin:0">What organizers and audiences say.</h2>
+            <h2 class="hm-eyebrow" id="hmQuotes" style="margin:0">What people say about Emmanuel</h2>
+          </div>
+          <div class="hm-quote-nav">
+            <button type="button" class="hm-quote-prev" aria-label="Previous testimonial"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg></button>
+            <button type="button" class="hm-quote-next" aria-label="Next testimonial"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg></button>
           </div>
         </div>
-        <figure class="hm-quote hm-quote-feature">
-          <svg class="hm-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12 12Q12.427 12 12.72 11.707Q13.013 11.413 13.013 10.987V8.533Q13.013 8.16 12.72 7.867Q12.427 7.573 12 7.573H10.613Q10.613 7.04 10.693 6.507Q10.773 5.973 10.987 5.52Q11.2 5.067 11.547 4.8Q11.893 4.533 12.427 4.533V2.987Q11.52 2.987 10.88 3.36Q10.24 3.733 9.813 4.4Q9.387 5.067 9.2 5.867Q9.013 6.667 9.013 7.573V10.987Q9.013 11.413 9.307 11.707Q9.6 12 10.027 12ZM6.027 12Q6.4 12 6.693 11.707Q6.987 11.413 6.987 10.987V8.533Q6.987 8.16 6.693 7.867Q6.4 7.573 5.973 7.573H4.587Q4.587 7.04 4.667 6.507Q4.747 5.973 4.987 5.52Q5.227 5.067 5.547 4.8Q5.867 4.533 6.4 4.533V2.987Q5.547 2.987 4.88 3.36Q4.213 3.733 3.787 4.4Q3.36 5.067 3.173 5.867Q2.987 6.667 2.987 7.573V10.987Q2.987 11.413 3.28 11.707Q3.573 12 4 12Z"/></svg>
-          <blockquote><p>Our students enjoyed having Emmanuel on our career panel so much that we invited him back to share his expertise with a new group.</p></blockquote>
-          <figcaption><span class="hm-quote-tag">Event organizer</span><b>Professor of Mathematics</b>Brooklyn College · Student career panel</figcaption>
-        </figure>
-        <div class="hm-quote-grid">
+        <div class="hm-quote-track" tabindex="0" role="region" aria-label="Testimonials">
+          <figure class="hm-quote">
+            <svg class="hm-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12 12Q12.427 12 12.72 11.707Q13.013 11.413 13.013 10.987V8.533Q13.013 8.16 12.72 7.867Q12.427 7.573 12 7.573H10.613Q10.613 7.04 10.693 6.507Q10.773 5.973 10.987 5.52Q11.2 5.067 11.547 4.8Q11.893 4.533 12.427 4.533V2.987Q11.52 2.987 10.88 3.36Q10.24 3.733 9.813 4.4Q9.387 5.067 9.2 5.867Q9.013 6.667 9.013 7.573V10.987Q9.013 11.413 9.307 11.707Q9.6 12 10.027 12ZM6.027 12Q6.4 12 6.693 11.707Q6.987 11.413 6.987 10.987V8.533Q6.987 8.16 6.693 7.867Q6.4 7.573 5.973 7.573H4.587Q4.587 7.04 4.667 6.507Q4.747 5.973 4.987 5.52Q5.227 5.067 5.547 4.8Q5.867 4.533 6.4 4.533V2.987Q5.547 2.987 4.88 3.36Q4.213 3.733 3.787 4.4Q3.36 5.067 3.173 5.867Q2.987 6.667 2.987 7.573V10.987Q2.987 11.413 3.28 11.707Q3.573 12 4 12Z"/></svg>
+            <blockquote><p>Our students enjoyed having Emmanuel on our career panel so much that we invited him back to share his expertise with a new group.</p></blockquote>
+            <figcaption><span class="hm-quote-tag">Event organizer</span><b>Professor of Mathematics</b>Brooklyn College · Student career panel</figcaption>
+          </figure>
           <figure class="hm-quote">
             <svg class="hm-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M12 12Q12.427 12 12.72 11.707Q13.013 11.413 13.013 10.987V8.533Q13.013 8.16 12.72 7.867Q12.427 7.573 12 7.573H10.613Q10.613 7.04 10.693 6.507Q10.773 5.973 10.987 5.52Q11.2 5.067 11.547 4.8Q11.893 4.533 12.427 4.533V2.987Q11.52 2.987 10.88 3.36Q10.24 3.733 9.813 4.4Q9.387 5.067 9.2 5.867Q9.013 6.667 9.013 7.573V10.987Q9.013 11.413 9.307 11.707Q9.6 12 10.027 12ZM6.027 12Q6.4 12 6.693 11.707Q6.987 11.413 6.987 10.987V8.533Q6.987 8.16 6.693 7.867Q6.4 7.573 5.973 7.573H4.587Q4.587 7.04 4.667 6.507Q4.747 5.973 4.987 5.52Q5.227 5.067 5.547 4.8Q5.867 4.533 6.4 4.533V2.987Q5.547 2.987 4.88 3.36Q4.213 3.733 3.787 4.4Q3.36 5.067 3.173 5.867Q2.987 6.667 2.987 7.573V10.987Q2.987 11.413 3.28 11.707Q3.573 12 4 12Z"/></svg>
             <blockquote><p>It was such a joy learning from [Emmanuel]! His mind-blowing session demonstrated how GenAI can turn imagination into reality — in seconds.</p></blockquote>
@@ -394,27 +427,6 @@
             <blockquote><p>[Emmanuel] kicked off the AI Track with an interactive GenAI workshop. From building apps to custom assistants … his session was both practical and engaging.</p></blockquote>
             <figcaption><span class="hm-quote-tag">Attendee</span><b>Chikodili Odinakachukwu</b>AfroTech 2025 · <a href="https://lnkd.in/p/gbT9uG7F" target="_blank" rel="noopener">View post</a></figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Story -->
-    <section class="hm-story">
-      <div class="container">
-        <figure style="margin:0">
-          <img src="images/home/portrait.jpg" alt="Portrait of Dr. Emmanuel Ekwedike" loading="lazy">
-        </figure>
-        <div>
-          <p class="hm-eyebrow">About Emmanuel</p>
-          <h2 class="hm-h2">Left Nigeria at 18. Earned a Ph.D. at Princeton.</h2>
-          <p class="hm-lead">Emmanuel left Nigeria for New York with one goal: the education he had always wanted. Twenty Ph.D. programs said no the first time. He kept going, and scholarships and fellowships carried him to a Ph.D. from Princeton and to Google, where he applies AI today.</p>
-          <ul class="hm-milestones">
-            <li><b>Google</b>Business and marketing data scientist building GenAI-powered tools</li>
-            <li><b>Princeton University</b>Ph.D. in Operations Research</li>
-            <li><b>Four degrees</b>In eleven years, without a single student loan</li>
-            <li><b>Stages worldwide</b>From AfroTech and ICML to classrooms and boardrooms</li>
-          </ul>
-          <a class="hm-link" href="about">Read Emmanuel’s story <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"/></svg></a>
         </div>
       </div>
     </section>
@@ -443,17 +455,43 @@
       sync();
     })();
 
-    /* Load the YouTube player only when asked, so the page stays light. */
-    document.querySelectorAll('.hm-video').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1&rel=0';
-        f.title = 'Emmanuel Ekwedike speaker showreel';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture';
-        f.allowFullscreen = true;
-        btn.replaceChildren(f);
-      });
-    });
+    /* Types each title over the hero clip, pauses, erases it and moves on to the next. */
+    (function () {
+      var box = document.querySelector('.hm-typed');
+      if (!box) return;
+      var out = box.querySelector('.hm-typed-text');
+      var titles = box.getAttribute('data-titles').split('|');
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var i = 0, n = titles[0].length, typing = false;
+      function tick() {
+        var title = titles[i];
+        if (still) { i = (i + 1) % titles.length; out.textContent = titles[i]; return setTimeout(tick, 3500); }
+        n += typing ? 1 : -1;
+        out.textContent = title.slice(0, n);
+        if (typing && n === title.length) { typing = false; return setTimeout(tick, 2200); }
+        if (!typing && n === 0) { typing = true; i = (i + 1) % titles.length; return setTimeout(tick, 350); }
+        setTimeout(tick, typing ? 85 : 40);
+      }
+      setTimeout(tick, 2200);
+    })();
+  </script>
+  <script>
+    /* Testimonials slide left one card at a time; they pause while hovered or focused. */
+    (function () {
+      var track = document.querySelector('.hm-quote-track');
+      if (!track) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var held = false;
+      function step() { return track.querySelector('.hm-quote').offsetWidth + 20; }
+      function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 5; }
+      function next() { if (atEnd()) track.scrollTo({ left: 0 }); else track.scrollBy({ left: step() }); }
+      function prev() { if (track.scrollLeft <= 5) track.scrollTo({ left: track.scrollWidth }); else track.scrollBy({ left: -step() }); }
+      document.querySelector('.hm-quote-next').addEventListener('click', next);
+      document.querySelector('.hm-quote-prev').addEventListener('click', prev);
+      ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { track.addEventListener(e, function () { held = true; }, { passive: true }); });
+      ['mouseleave', 'focusout'].forEach(function (e) { track.addEventListener(e, function () { held = false; }); });
+      if (!still) setInterval(function () { if (!held && !document.hidden) next(); }, 5000);
+    })();
   </script>
   <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
