@@ -116,14 +116,6 @@
     .ab-bio-doc { display: block; width: 100%; height: min(70vh, 640px); border: 0; background: var(--cream); }
     .ab-bio-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 20px; border-top: 1px solid var(--hair); }
 
-    /* 3. Why he speaks */
-    .ab-why { background: var(--cream); }
-    .ab-why .container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
-    .ab .ab-why img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 70% 40%; border-radius: 8px; display: block; }
-    .ab-why-list { list-style: none; padding: 0; margin: 8px 0 30px; }
-    .ab-why-list li { display: flex; gap: 12px; font-size: 17px; line-height: 1.5; margin: 0 0 14px; }
-    .ab-why-list svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--blue); margin-top: 3px; }
-
     @media (max-width: 991.98px) {
       .ab-hero-media { inset: 0 0 0 38%; }
       .ab-hero-copy { width: 66%; }
@@ -138,7 +130,7 @@
       .ab .ab-typed { white-space: normal; min-height: 2.4em; font-size: 24px; }
     }
     @media (max-width: 991.98px) {
-      .ab-story .container, .ab-why .container { grid-template-columns: 1fr; gap: 40px; }
+      .ab-story .container { grid-template-columns: 1fr; gap: 40px; }
       .ab-aside { position: static; }
     }
     @media (max-width: 575.98px) {
@@ -148,7 +140,7 @@
       .ab-actions .ab-btn { width: 100%; justify-content: center; }
       .ab-h2, .ab-story h2 { font-size: 26px; }
       .ab .ab-story-body p { font-size: 17px; }
-      .ab-story .container, .ab-why .container { padding-top: 56px; padding-bottom: 56px; }
+      .ab-story .container { padding-top: 56px; padding-bottom: 56px; }
     }
   </style>
 </head>
@@ -162,7 +154,7 @@
       <div class="container"><div class="ab-hero-copy">
           <p class="ab-eyebrow">About Emmanuel</p>
           <h1>Dr. Emmanuel Ekwedike</h1>
-          <p class="ab-typed" data-titles="AI Strategist &amp; Scientist|Global Keynote Speaker"><span class="ab-sr">AI Strategist &amp; Scientist. Global Keynote Speaker.</span><span class="ab-typed-text" aria-hidden="true">AI Strategist &amp; Scientist</span></p>
+          <p class="ab-typed" data-titles="AI Strategist &amp; Scientist|Global Keynote Speaker|Strategic Advisor"><span class="ab-sr">AI Strategist &amp; Scientist. Global Keynote Speaker. Strategic Advisor.</span><span class="ab-typed-text" aria-hidden="true">AI Strategist &amp; Scientist</span></p>
           <p class="ab-hero-sub">Emmanuel helps students, professionals and leaders bring their humanity to AI and use AI to multiply their impact.</p>
           <ul class="ab-facts">
             <li><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.507 1.013Q5.867 1.013 5.44 1.44Q5.013 1.867 5.013 2.507V2.987H1.493Q0.853 2.987 0.427 3.44Q0 3.893 0 4.48V5.867L7.627 7.893Q8 8 8.373 7.893L16 5.867V4.48Q16 3.893 15.573 3.44Q15.147 2.987 14.507 2.987H10.987V2.507Q10.987 1.867 10.56 1.44Q10.133 1.013 9.493 1.013ZM6.507 1.973H9.493Q9.707 1.973 9.867 2.133Q10.027 2.293 10.027 2.507V2.987H6.027V2.507Q6.027 2.293 6.16 2.133Q6.293 1.973 6.507 1.973ZM0 12.48Q0 13.12 0.427 13.573Q0.853 14.027 1.493 14.027H14.507Q15.147 13.973 15.573 13.547Q16 13.12 16 12.48V6.827L8.107 8.96Q8 8.96 7.893 8.96L0 6.827Z"></path></svg> Data scientist at Google</li>
@@ -201,25 +193,6 @@
       </div>
     </section>
 
-    <!-- 3. Why he speaks -->
-    <section class="ab-why" aria-labelledby="abWhy">
-      <div class="container">
-        <figure style="margin:0">
-          <img src="images/about/fireside.jpg" alt="Emmanuel speaking during a fireside chat" loading="lazy">
-        </figure>
-        <div>
-          <p class="ab-eyebrow">Why he speaks</p>
-          <h2 class="ab-h2" id="abWhy">AI multiplies what you bring to it.</h2>
-          <p class="ab-lead">Emmanuel builds with AI every day. On stage he shows people how to put it to work without losing what makes them human.</p>
-          <ul class="ab-why-list">
-            <li><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8Q16 10.187 14.933 12.027Q13.867 13.867 12.027 14.933Q10.187 16 8 16Q5.813 16 3.973 14.933Q2.133 13.867 1.067 12.027Q0 10.187 0 8Q0 5.813 1.067 3.973Q2.133 2.133 3.973 1.067Q5.813 0 8 0Q10.187 0 12.027 1.067Q13.867 2.133 14.933 3.973Q16 5.813 16 8ZM12.053 4.96Q11.787 4.747 11.467 4.747Q11.147 4.747 10.933 5.013L7.467 9.44L5.387 7.307Q5.173 7.093 4.853 7.12Q4.533 7.147 4.32 7.36Q4.107 7.573 4.107 7.867Q4.107 8.16 4.32 8.373L6.987 11.04Q7.2 11.253 7.52 11.253Q7.84 11.253 8.053 10.987L12.053 6.027Q12.267 5.813 12.267 5.493Q12.267 5.173 12.053 4.96Z"></path></svg> Practical tools and examples audiences can use the next morning</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8Q16 10.187 14.933 12.027Q13.867 13.867 12.027 14.933Q10.187 16 8 16Q5.813 16 3.973 14.933Q2.133 13.867 1.067 12.027Q0 10.187 0 8Q0 5.813 1.067 3.973Q2.133 2.133 3.973 1.067Q5.813 0 8 0Q10.187 0 12.027 1.067Q13.867 2.133 14.933 3.973Q16 5.813 16 8ZM12.053 4.96Q11.787 4.747 11.467 4.747Q11.147 4.747 10.933 5.013L7.467 9.44L5.387 7.307Q5.173 7.093 4.853 7.12Q4.533 7.147 4.32 7.36Q4.107 7.573 4.107 7.867Q4.107 8.16 4.32 8.373L6.987 11.04Q7.2 11.253 7.52 11.253Q7.84 11.253 8.053 10.987L12.053 6.027Q12.267 5.813 12.267 5.493Q12.267 5.173 12.053 4.96Z"></path></svg> A calm, clear view of AI, without hype or fear</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8Q16 10.187 14.933 12.027Q13.867 13.867 12.027 14.933Q10.187 16 8 16Q5.813 16 3.973 14.933Q2.133 13.867 1.067 12.027Q0 10.187 0 8Q0 5.813 1.067 3.973Q2.133 2.133 3.973 1.067Q5.813 0 8 0Q10.187 0 12.027 1.067Q13.867 2.133 14.933 3.973Q16 5.813 16 8ZM12.053 4.96Q11.787 4.747 11.467 4.747Q11.147 4.747 10.933 5.013L7.467 9.44L5.387 7.307Q5.173 7.093 4.853 7.12Q4.533 7.147 4.32 7.36Q4.107 7.573 4.107 7.867Q4.107 8.16 4.32 8.373L6.987 11.04Q7.2 11.253 7.52 11.253Q7.84 11.253 8.053 10.987L12.053 6.027Q12.267 5.813 12.267 5.493Q12.267 5.173 12.053 4.96Z"></path></svg> A personal story about resilience for anyone who feels behind</li>
-          </ul>
-          <a class="ab-btn ab-btn-blue" href="speaker#talks">Explore the talks <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.013 8Q1.013 7.787 1.147 7.653Q1.28 7.52 1.493 7.52H13.28L10.133 4.373Q9.973 4.213 9.973 4Q9.973 3.787 10.133 3.653Q10.293 3.52 10.507 3.52Q10.72 3.52 10.88 3.627L14.88 7.627Q14.987 7.787 14.987 8Q14.987 8.213 14.88 8.373L10.88 12.373Q10.72 12.48 10.507 12.48Q10.293 12.48 10.133 12.347Q9.973 12.213 9.973 12Q9.973 11.787 10.133 11.627L13.28 8.48H1.493Q1.28 8.48 1.147 8.347Q1.013 8.213 1.013 8Z"></path></svg></a>
-        </div>
-      </div>
-    </section>
     <dialog class="ab-bio" id="abBio" aria-labelledby="abBioTitle">
       <div class="ab-bio-head">
         <h2 id="abBioTitle">Bio</h2>
